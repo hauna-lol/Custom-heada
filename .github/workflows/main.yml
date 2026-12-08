@@ -11,11 +11,10 @@ permissions:
 
 jobs:
   build:
-    name: Compile HeadChanger
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Setup Java 21
@@ -24,19 +23,33 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Setup Gradle 8.8
+      - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.8'
 
-      - name: Verify project files
+      - name: Locate project
+        id: locate
         run: |
-          test -f build.gradle
-          test -f gradle.properties
-          test -f gradle/wrapper/gradle-wrapper.jar
-          echo "Project files found successfully!"
+          echo "Repository contents:"
+          ls -la
 
-      - name: Build mod
+          FILE=$(find . -name build.gradle \
+            -not -path '*/.gradle/*' \
+            -print -quit)
+
+          if [ -z "$FILE" ]; then
+            echo "ERROR: build.gradle was not found"
+            find . -maxdepth 4 -type f | sort
+            exit 1
+          fi
+
+          DIR=$(dirname "$FILE")
+          echo "Project directory: $DIR"
+          echo "dir=$DIR" >> "$GITHUB_OUTPUT"
+
+      - name: Build HeadChanger
+        working-directory: ${{ steps.locate.outputs.dir }}
         run: gradle --no-daemon clean build
 
       - name: Upload JAR
@@ -44,6 +57,6 @@ jobs:
         with:
           name: HeadChanger-Minecraft-1.21
           path: |
-            build/libs/headchanger-1.0.0.jar
+            **/build/libs/headchanger-1.0.0.jar
           if-no-files-found: error
           retention-days: 30
