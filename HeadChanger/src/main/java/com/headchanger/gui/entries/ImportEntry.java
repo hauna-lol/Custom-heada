@@ -44,7 +44,7 @@ public final class ImportEntry extends HeadChangerEntry {
 		nameField = track(new TextFieldWidget(font, 0, 0, 150, 20, Text.translatable("headchanger.import.name")));
 		nameField.setMaxLength(32);
 		nameField.setPlaceholder(Text.translatable("headchanger.import.name.placeholder"));
-		saveButton = track(ButtonWidget.builder(Text.translatable("headchanger.button.save"), b -> save())
+		saveButton = track(ButtonWidget.builder(Text.translatable("headchanger.button.save"), b -> saveImport())
 				.dimensions(0, 0, 80, 20).build());
 		cancelButton = track(ButtonWidget.builder(Text.translatable("headchanger.button.cancel"), b -> cancel())
 				.dimensions(0, 0, 80, 20).build());
@@ -77,7 +77,7 @@ public final class ImportEntry extends HeadChangerEntry {
 		}
 	}
 
-	private void save() {
+	private void saveImport() {
 		if (pendingPath == null) return;
 		if (nameField.getText().isBlank()) {
 			error = Text.translatable("headchanger.import.error.name").getString();
