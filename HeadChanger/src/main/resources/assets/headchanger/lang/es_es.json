@@ -1,0 +1,47 @@
+{
+  "headchanger.title": "HeadChanger",
+  "headchanger.category.general": "General",
+  "headchanger.category.library": "Biblioteca de cabezas",
+  "headchanger.category.import": "Importar",
+  "headchanger.category.active": "Cabeza activa",
+
+  "headchanger.general.enable": "Activar HeadChanger",
+  "headchanger.general.enable.tooltip": "Interruptor general. Apagado, todas las cabezas se ven exactamente como en vanilla.",
+  "headchanger.general.replacement": "Reemplazo visual",
+  "headchanger.general.replacement.tooltip": "Apagado, se conserva la cabeza elegida pero se muestra la textura original.",
+  "headchanger.general.others": "Aplicar a otros jugadores (opcional)",
+  "headchanger.general.others.tooltip": "Aplica el mismo reemplazo / ocultar a las cabezas que llevan otros jugadores, solo en tu pantalla. Desactivado por defecto.",
+  "headchanger.general.current": "Cabeza actual: %s",
+  "headchanger.general.current.none": "Original (sin reemplazo)",
+  "headchanger.general.state.hidden": "Estado: cabeza oculta",
+  "headchanger.general.state.visible": "Estado: cabeza visible",
+
+  "headchanger.button.hide": "Ocultar cabeza",
+  "headchanger.button.unhide": "Mostrar cabeza",
+  "headchanger.button.reset": "Reset Original",
+  "headchanger.button.select": "Seleccionar",
+  "headchanger.button.selected": "Seleccionada",
+  "headchanger.button.delete": "Eliminar",
+  "headchanger.button.confirm": "¿Seguro?",
+  "headchanger.button.import": "Importar PNG",
+  "headchanger.button.save": "Guardar",
+  "headchanger.button.cancel": "Cancelar",
+  "headchanger.button.change": "Cambiar",
+
+  "headchanger.library.empty": "Tu biblioteca está vacía. Ve a la pestaña \"Importar\" para añadir una cabeza.",
+  "headchanger.library.active_mark": "Activa",
+  "headchanger.library.broken": "No se pudo cargar esta textura",
+
+  "headchanger.import.name": "Nombre",
+  "headchanger.import.name.placeholder": "Nombre de la cabeza",
+  "headchanger.import.no_file": "Ningún archivo seleccionado",
+  "headchanger.import.picking": "Elige un PNG en la ventana del explorador...",
+  "headchanger.import.error.name": "Escribe un nombre primero.",
+  "headchanger.import.saved": "Guardada.",
+
+  "headchanger.active.name": "Nombre: %s",
+  "headchanger.active.original": "Cabeza original (textura del servidor)",
+  "headchanger.active.hidden": "Oculta",
+  "headchanger.active.visible": "Visible",
+  "headchanger.active.empty_library": "La biblioteca está vacía."
+}

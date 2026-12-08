@@ -1,0 +1,47 @@
+{
+  "headchanger.title": "HeadChanger",
+  "headchanger.category.general": "General",
+  "headchanger.category.library": "Head Library",
+  "headchanger.category.import": "Import Media",
+  "headchanger.category.active": "Active Head",
+
+  "headchanger.general.enable": "Enable HeadChanger",
+  "headchanger.general.enable.tooltip": "Master switch. When off, every head renders exactly like vanilla.",
+  "headchanger.general.replacement": "Visual replacement",
+  "headchanger.general.replacement.tooltip": "When off, the selected head is kept but not drawn (original texture is shown).",
+  "headchanger.general.others": "Apply to other players (optional)",
+  "headchanger.general.others.tooltip": "Also applies the same replacement / hide to player heads other players wear, only on your screen. Off by default.",
+  "headchanger.general.current": "Current head: %s",
+  "headchanger.general.current.none": "Original (no replacement)",
+  "headchanger.general.state.hidden": "State: head hidden",
+  "headchanger.general.state.visible": "State: head visible",
+
+  "headchanger.button.hide": "Hide Head",
+  "headchanger.button.unhide": "Unhide Head",
+  "headchanger.button.reset": "Reset Original",
+  "headchanger.button.select": "Select",
+  "headchanger.button.selected": "Selected",
+  "headchanger.button.delete": "Delete",
+  "headchanger.button.confirm": "Confirm?",
+  "headchanger.button.import": "Import PNG",
+  "headchanger.button.save": "Save",
+  "headchanger.button.cancel": "Cancel",
+  "headchanger.button.change": "Change",
+
+  "headchanger.library.empty": "Your library is empty. Go to the \"Import Media\" tab to add a head.",
+  "headchanger.library.active_mark": "Active",
+  "headchanger.library.broken": "Could not load this texture",
+
+  "headchanger.import.name": "Name",
+  "headchanger.import.name.placeholder": "Name of the head",
+  "headchanger.import.no_file": "No file selected",
+  "headchanger.import.picking": "Choose a PNG in the file window...",
+  "headchanger.import.error.name": "Write a name first.",
+  "headchanger.import.saved": "Saved.",
+
+  "headchanger.active.name": "Name: %s",
+  "headchanger.active.original": "Original head (server texture)",
+  "headchanger.active.hidden": "Hidden",
+  "headchanger.active.visible": "Visible",
+  "headchanger.active.empty_library": "Library is empty."
+}
