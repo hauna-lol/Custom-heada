@@ -1,19 +1,19 @@
 package com.headchanger.manager;
 
 import net.minecraft.client.MinecraftClient;
+import org.lwjgl.PointerBuffer;
+import org.lwjgl.system.MemoryStack;
+import org.lwjgl.util.tinyfd.TinyFileDialogs;
 
-import java.awt.FileDialog;
-import java.awt.Frame;
-import java.awt.GraphicsEnvironment;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.Locale;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Consumer;
 
 /**
- * Opens the operating-system file picker (native Windows dialog on Windows) on a background
- * thread so the game never freezes. Results are delivered back on the client thread.
+ * Opens the operating-system file picker through LWJGL's tinyfd (bundled with Minecraft).
+ * Minecraft runs with java.awt.headless=true, so AWT's FileDialog is not usable.
+ * Runs on a background thread so the game never freezes; results return on the client thread.
  */
 public final class FileDialogs {
 	private static final AtomicBoolean OPEN = new AtomicBoolean(false);
@@ -32,20 +32,16 @@ public final class FileDialogs {
 		MinecraftClient client = MinecraftClient.getInstance();
 		Thread thread = new Thread(() -> {
 			try {
-				if (GraphicsEnvironment.isHeadless()) {
-					client.execute(() -> onError.accept("The file dialog is not available on this system."));
-					return;
+				String result;
+				try (MemoryStack stack = MemoryStack.stackPush()) {
+					PointerBuffer filters = stack.mallocPointer(1);
+					filters.put(stack.UTF8("*.png")).flip();
+					result = TinyFileDialogs.tinyfd_openFileDialog(
+							"Select a PNG (Minecraft skin / head texture)",
+							"", filters, "PNG images", false);
 				}
-				FileDialog dialog = new FileDialog((Frame) null, "Select a PNG (Minecraft skin / head texture)", FileDialog.LOAD);
-				dialog.setFilenameFilter((dir, name) -> name.toLowerCase(Locale.ROOT).endsWith(".png"));
-				dialog.setFile("*.png");
-				dialog.setMultipleMode(false);
-				dialog.setVisible(true); // blocks this helper thread only
-				String file = dialog.getFile();
-				String dir = dialog.getDirectory();
-				dialog.dispose();
-				if (file != null && dir != null) {
-					Path path = Paths.get(dir, file);
+				if (result != null && !result.isBlank()) {
+					Path path = Paths.get(result);
 					client.execute(() -> onPicked.accept(path));
 				}
 			} catch (Throwable t) {
